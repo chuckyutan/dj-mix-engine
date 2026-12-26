@@ -1,0 +1,80 @@
+{
+  "project": "_regression",
+  "mix_name": "knob_coverage",
+  "version": "1",
+  "id_prefix": "knob_coverage",
+  "tracks_dir": "tracks/used",
+  "_comment": "Renders synthetic audio from scripts/regression/make_fixture_audio.py, NOT real music. Regenerate with that script if projects/_regression is missing. All-blend, so rubberband never runs and no warp cache is involved. Covers the filter branches and the pretease overflow warning.",
+  "tracks": [
+    {
+      "file": "drone_low.flac",
+      "slug": "drone_low"
+    },
+    {
+      "file": "bm_126_dark.flac",
+      "slug": "bm_126_dark"
+    },
+    {
+      "file": "drone_high.flac",
+      "slug": "drone_high"
+    },
+    {
+      "file": "bm_130_bright.flac",
+      "slug": "bm_130_bright"
+    },
+    {
+      "file": "bm_128_sparse.flac",
+      "slug": "bm_128_sparse"
+    }
+  ],
+  "transitions": [
+    {
+      "xfade_s": 12,
+      "a_lpf_close": [
+        20000,
+        420
+      ],
+      "b_hpf_open": [
+        400,
+        20
+      ],
+      "note": "sweeping filter branches"
+    },
+    {
+      "xfade_s": 12,
+      "a_lpf": true,
+      "b_hpf": true,
+      "note": "legacy static-curve branches"
+    },
+    {
+      "xfade_s": 14,
+      "band_swap": {
+        "low_hz": 150,
+        "high_hz": 2000,
+        "low": {
+          "at_frac": 0.4,
+          "span_bars": 4,
+          "steps": 4
+        },
+        "mid": {
+          "at_frac": 0.6,
+          "span_bars": 6,
+          "steps": 2
+        },
+        "high": {
+          "at_frac": 0.3,
+          "span_bars": 8,
+          "steps": 3
+        }
+      },
+      "note": "staircase_ramp on every band"
+    },
+    {
+      "xfade_s": 10,
+      "b_pretease_bars": 8,
+      "b_pretease_hpf_hz": 800,
+      "b_pretease_gain_db": -18,
+      "note": "pretease deliberately exceeds the overlap, firing the clamp WARNING"
+    }
+  ]
+}

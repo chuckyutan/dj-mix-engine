@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Phrase Transition Recipe",
+  "type": "object",
+  "required": ["sr"],
+  "properties": {
+    "sr": {"type": "integer", "enum": [44100, 48000]},
+    "output_bits": {"type": "integer", "enum": [16, 24]}
+  }
+}

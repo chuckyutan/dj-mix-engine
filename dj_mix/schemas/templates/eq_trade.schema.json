@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EQ Trade Recipe",
+  "type": "object",
+  "required": ["sr", "a_transition_start_s", "xfade_s"],
+  "properties": {
+    "sr": {
+      "type": "integer",
+      "enum": [44100, 48000]
+    },
+    "output_bits": {
+      "type": "integer",
+      "enum": [16, 24],
+      "default": 24
+    },
+    "a_transition_start_s": {
+      "type": "number",
+      "description": "Position in A source (seconds) where the overlap begins"
+    },
+    "xfade_s": {
+      "type": "number",
+      "description": "Overlap duration in seconds"
+    },
+    "b_start_src_s": {
+      "type": "number",
+      "default": 0.0,
+      "description": "Position in B source (seconds) to start from"
+    },
+    "low_hz": {
+      "type": "number",
+      "default": 150.0,
+      "description": "Low/mid crossover frequency in Hz"
+    },
+    "high_hz": {
+      "type": "number",
+      "default": 3000.0,
+      "description": "Mid/high crossover frequency in Hz"
+    },
+    "low_curve": {
+      "type": "string",
+      "enum": ["ease_out", "linear", "ease_in"],
+      "default": "ease_out",
+      "description": "Fade curve for low band A→B handoff"
+    },
+    "mid_curve": {
+      "type": "string",
+      "enum": ["ease_out", "linear", "ease_in"],
+      "default": "linear",
+      "description": "Fade curve for mid band A→B handoff"
+    },
+    "high_curve": {
+      "type": "string",
+      "enum": ["ease_out", "linear", "ease_in"],
+      "default": "ease_in",
+      "description": "Fade curve for high band A→B handoff"
+    },
+    "low_handoff_at": {
+      "type": "number",
+      "default": 0.5,
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Normalized position within overlap where A low = B low (50/50 crosspoint)"
+    },
+    "mid_handoff_at": {
+      "type": "number",
+      "default": 0.5,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "high_handoff_at": {
+      "type": "number",
+      "default": 0.5,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "headroom_db": {
+      "type": "number",
+      "default": -1.0,
+      "description": "Output headroom in dB"
+    }
+  }
+}

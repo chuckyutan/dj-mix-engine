@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Reverb Wash Recipe",
+  "type": "object",
+  "required": ["sr", "a_wash_start_s", "bpm"],
+  "properties": {
+    "sr": {
+      "type": "integer",
+      "enum": [44100, 48000]
+    },
+    "output_bits": {
+      "type": "integer",
+      "enum": [16, 24],
+      "default": 24
+    },
+    "a_wash_start_s": {
+      "type": "number",
+      "description": "Position in A source (seconds) where reverb wash begins"
+    },
+    "bpm": {
+      "type": "number",
+      "description": "BPM used to compute bar durations"
+    },
+    "tail_bars": {
+      "type": "integer",
+      "default": 6,
+      "description": "Number of bars the reverb tail is allowed to ring after A dry is cut"
+    },
+    "reverb_size": {
+      "type": "number",
+      "default": 0.85,
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Room size for reverb (0..1)"
+    },
+    "wet_db": {
+      "type": "number",
+      "default": -2.0,
+      "description": "Level of reverb wet signal in dB relative to dry"
+    },
+    "dry_fade_bars": {
+      "type": "integer",
+      "default": 2,
+      "description": "Number of bars to fade out A dry signal after wash start"
+    },
+    "pre_delay_ms": {
+      "type": "integer",
+      "default": 30,
+      "description": "Reverb pre-delay in milliseconds"
+    },
+    "silence_bars": {
+      "type": "integer",
+      "default": 0,
+      "description": "Extra silence bars after reverb tail before B enters"
+    },
+    "b_start_src_s": {
+      "type": "number",
+      "default": 0.0,
+      "description": "Position in B source (seconds) to start from"
+    },
+    "headroom_db": {
+      "type": "number",
+      "default": -1.0,
+      "description": "Output headroom in dB"
+    }
+  }
+}

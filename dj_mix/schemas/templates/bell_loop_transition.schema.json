@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Bell Loop Transition Recipe (custom_bell_loop)",
+  "description": "A plays to a loop point, a one-bar slice loops N times fading out, B enters partway through the loop, and a HP-filtered bell excerpt of A drops on a B bar boundary.",
+  "type": "object",
+  "required": ["sr", "a_play_start_s", "loop_region_s", "loop_cycle_s", "loop_count", "bell_src_start_s", "bell_src_end_s", "bell_hp_hz", "bell_bar", "b_play_bars", "b_bpm"],
+  "properties": {
+    "sr": {"type": "integer", "enum": [44100, 48000]},
+    "output_bits": {"type": "integer", "enum": [16, 24]},
+    "a_play_start_s": {"type": "number", "description": "A source position where the output begins."},
+    "loop_region_s": {"type": "number", "description": "A source position to loop."},
+    "loop_cycle_s": {"type": "number", "description": "Loop slice length (typically one B bar)."},
+    "loop_count": {"type": "integer"},
+    "loop_fade_start_fraction": {"type": "number", "description": "Fraction of the loop after which the ease-in-out fade-out begins (default 0.30)."},
+    "b_enter_loop_fraction": {"type": "number", "description": "Fraction into the loop where B starts (default 0.40)."},
+    "bell_src_start_s": {"type": "number"},
+    "bell_src_end_s": {"type": "number"},
+    "bell_hp_hz": {"type": "number"},
+    "bell_bar": {"type": "integer", "description": "B bar number (after B entry) where the bell drops."},
+    "b_play_bars": {"type": "number"},
+    "b_bpm": {"type": "number"},
+    "output_peak_ceiling_db": {"type": "number", "description": "Preferred output stage: fixed scalar gain to ceiling, no dynamics."},
+    "limiter_db": {"type": "number", "description": "Legacy reproduction only. Do not use in new recipes."},
+    "limiter_release_ms": {"type": "number"},
+    "output_path": {"type": "string"},
+    "check_excerpt": {"type": "string"},
+    "build_script": {"type": "string"}
+  }
+}

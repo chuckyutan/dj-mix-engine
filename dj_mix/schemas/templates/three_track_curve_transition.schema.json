@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Three-Track Curve Transition Recipe",
+  "description": "A->B then B->C chained crossfades rendered as one continuous stream. tracks must contain a, b, c. b_to_c.b_transition_start_s is in B source seconds; the processor maps it into the mix timeline. Per-pair gain_db applies to the overlap region only.",
+  "type": "object",
+  "required": ["sr", "a_to_b", "b_to_c"],
+  "properties": {
+    "sr": {"type": "integer", "enum": [44100, 48000]},
+    "output_bits": {"type": "integer", "enum": [16, 24]},
+    "a_to_b": {
+      "type": "object",
+      "required": ["a_transition_start_s", "b_start_src_s", "xfade_s", "a_gain_curve", "b_gain_curve"],
+      "properties": {
+        "a_transition_start_s": {"type": "number"},
+        "b_start_src_s": {"type": "number"},
+        "xfade_s": {"type": "number", "exclusiveMinimum": 0},
+        "a_gain_db": {"type": "number"},
+        "b_gain_db": {"type": "number"},
+        "a_lpf_curve_hz": {"type": ["array", "null"]},
+        "a_hpf_curve_hz": {"type": ["array", "null"]},
+        "b_lpf_curve_hz": {"type": ["array", "null"]},
+        "b_hpf_curve_hz": {"type": ["array", "null"]},
+        "a_gain_curve": {"type": "array"},
+        "b_gain_curve": {"type": "array"},
+        "a_ramp_start_s": {"type": "number", "description": "Tempo-ramp A's tail from a_bpm to b_bpm starting here (source seconds)."},
+        "a_ramp_end_s": {"type": "number"},
+        "a_bpm": {"type": "number"},
+        "b_bpm": {"type": "number"}
+      }
+    },
+    "b_to_c": {
+      "type": "object",
+      "required": ["b_transition_start_s", "c_start_src_s", "xfade_s", "b_gain_curve", "c_gain_curve"],
+      "properties": {
+        "b_transition_start_s": {"type": "number", "description": "In B source seconds."},
+        "c_start_src_s": {"type": "number"},
+        "xfade_s": {"type": "number", "exclusiveMinimum": 0},
+        "b_gain_db": {"type": "number"},
+        "c_gain_db": {"type": "number"},
+        "b_lpf_curve_hz": {"type": ["array", "null"]},
+        "b_hpf_curve_hz": {"type": ["array", "null"]},
+        "c_lpf_curve_hz": {"type": ["array", "null"]},
+        "c_hpf_curve_hz": {"type": ["array", "null"]},
+        "b_gain_curve": {"type": "array"},
+        "c_gain_curve": {"type": "array"}
+      }
+    },
+    "splice_smooth_ms": {"type": "number", "description": "Equal-power smoothing of the blend tail into the incoming track at each pair boundary."},
+    "output_peak_ceiling_db": {"type": "number", "description": "Preferred output stage: fixed scalar gain to ceiling, no dynamics."},
+    "limiter_db": {"type": "number", "description": "Legacy reproduction only. Do not use in new recipes."},
+    "limiter_release_ms": {"type": "number", "description": "Legacy reproduction only. Do not use in new recipes."},
+    "post_gain_db": {"type": "number"},
+    "output_path": {"type": "string"},
+    "check_a_to_b": {"type": "string"},
+    "check_b_to_c": {"type": "string"},
+    "build_script": {"type": "string"}
+  }
+}

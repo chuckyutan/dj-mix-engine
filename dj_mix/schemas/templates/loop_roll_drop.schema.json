@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Loop Roll Drop Recipe",
+  "type": "object",
+  "required": ["sr", "a_roll_start_s", "bpm"],
+  "properties": {
+    "sr": {
+      "type": "integer",
+      "enum": [44100, 48000]
+    },
+    "output_bits": {
+      "type": "integer",
+      "enum": [16, 24],
+      "default": 24
+    },
+    "a_roll_start_s": {
+      "type": "number",
+      "description": "Position in A source (seconds) where the loop roll begins"
+    },
+    "bpm": {
+      "type": "number",
+      "description": "BPM used to compute bar/beat durations"
+    },
+    "b_drop_src_s": {
+      "type": "number",
+      "default": 0.0,
+      "description": "B source position (seconds) for the drop downbeat"
+    },
+    "start_loop_bars": {
+      "type": "number",
+      "enum": [0.25, 0.5, 1.0, 2.0],
+      "default": 1.0,
+      "description": "Initial loop length in bars"
+    },
+    "halve_steps": {
+      "type": "integer",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 6,
+      "description": "Number of times the loop is halved"
+    },
+    "repetitions_per_step": {
+      "type": "integer",
+      "default": 2,
+      "minimum": 1,
+      "description": "How many times each loop length repeats before halving"
+    },
+    "headroom_db": {
+      "type": "number",
+      "default": -1.0,
+      "description": "Output headroom in dB"
+    }
+  }
+}

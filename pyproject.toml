@@ -1,0 +1,66 @@
+[project]
+name = "dj-mix-engine"
+version = "0.1.0"
+description = "Build full-length DJ mixes from audio files, described in JSON and rendered in one pass."
+readme = "README.md"
+license = "AGPL-3.0-only"
+requires-python = ">=3.10"
+authors = [{ name = "chuckyutan" }]
+
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "soundfile>=0.12",
+    "librosa>=0.10.2",
+    "pyrubberband>=0.4.0",
+    "pedalboard>=0.9.0",
+    # PyPI only has 2.1 betas, which sort below 2.1.0, so ">=2.1.0" matched nothing.
+    "essentia>=2.1b6.dev1389",
+    "soxr>=0.3",
+    "jsonschema>=4.0",
+    "mutagen>=1.47",
+]
+
+[project.optional-dependencies]
+# Stem separation. Large: PyTorch, plus model weights on first use.
+stems = [
+    "torch>=2.4",
+    "torchaudio>=2.4",
+    "demucs>=4.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+dj-mix = "dj_mix.cli.main:main"
+
+[project.urls]
+Homepage = "https://github.com/chuckyutan/dj-mix-engine"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dj_mix*"]
+
+[tool.setuptools.package-data]
+dj_mix = ["schemas/**/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+include = ["dj_mix/**/*.py", "tests/**/*.py", "scripts/render_regression.py", "scripts/regression/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "W"]
+ignore = [
+    "E701", "E702", "E731",  # compact one-liners are used on purpose in the DSP code
+    "E741",
+]

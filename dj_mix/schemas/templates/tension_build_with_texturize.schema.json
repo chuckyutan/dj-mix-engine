@@ -1,0 +1,186 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Tension Build with Texturize Recipe",
+  "type": "object",
+  "required": [
+    "sr",
+    "a_ramp",
+    "a_tension",
+    "b_breakdown",
+    "master"
+  ],
+  "properties": {
+    "sr": {
+      "type": "integer",
+      "enum": [44100, 48000]
+    },
+    "output_bits": {
+      "type": "integer",
+      "enum": [16, 24],
+      "default": 24
+    },
+    "a_ramp": {
+      "type": "object",
+      "description": "Optional BPM tempo ramp on track A",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "start_src_s": {
+          "type": "number",
+          "description": "Source time where ramp begins"
+        },
+        "end_src_s": {
+          "type": "number",
+          "description": "Source time where ramp ends"
+        },
+        "bpm_from_override": {
+          "type": ["number", "null"],
+          "description": "Override detected BPM (null = use feature extraction)"
+        },
+        "bpm_to_override": {
+          "type": ["number", "null"],
+          "description": "Target BPM for ramp (null = use B's BPM)"
+        }
+      }
+    },
+    "a_tension": {
+      "type": "object",
+      "required": ["bars", "cut_src_s", "texturize"],
+      "description": "Tension window: texture build with LPF + reverb wet curve",
+      "properties": {
+        "bars": {
+          "type": "number",
+          "description": "Duration of tension window in bars"
+        },
+        "cut_src_s": {
+          "type": "number",
+          "description": "Source time where tension window ends"
+        },
+        "cut_method": {
+          "type": "string",
+          "enum": ["exact", "phrase_snap", "beat_snap"],
+          "default": "exact",
+          "description": "How to align the cut point"
+        },
+        "texturize": {
+          "type": "object",
+          "required": ["lpf_start_hz", "lpf_end_hz"],
+          "properties": {
+            "lpf_start_hz": {
+              "type": "number",
+              "description": "Lowpass filter start frequency"
+            },
+            "lpf_end_hz": {
+              "type": "number",
+              "description": "Lowpass filter end frequency"
+            },
+            "reverb_wet_curve": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "description": "[start_wet, end_wet] reverb amount curve"
+            },
+            "reverb_room_size": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.9,
+              "description": "Reverb room size parameter (0-1)"
+            },
+            "reverb_damping": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0.4,
+              "description": "Reverb damping parameter (0-1)"
+            }
+          }
+        }
+      }
+    },
+    "a_fadeout": {
+      "type": "object",
+      "description": "Optional fadeout at end of tension window",
+      "properties": {
+        "bars": {
+          "type": "number",
+          "default": 0,
+          "description": "Duration of fadeout in bars (0 = no fadeout)"
+        },
+        "curve": {
+          "type": "string",
+          "enum": ["equal_power", "linear"],
+          "default": "equal_power",
+          "description": "Fade curve type"
+        },
+        "peak_boost_db": {
+          "type": ["number", "null"],
+          "description": "Optional boost before fadeout (for climax punch)"
+        }
+      }
+    },
+    "silence": {
+      "type": "object",
+      "description": "Gap between end of A and start of B",
+      "properties": {
+        "bars": {
+          "type": "number",
+          "default": 0.5,
+          "description": "Duration of silence in bars"
+        }
+      }
+    },
+    "b_breakdown": {
+      "type": "object",
+      "description": "B's entry with optional HPF breakdown effect",
+      "properties": {
+        "start_in_src_s": {
+          "type": "number",
+          "description": "Source time where B enters (in B's timeline)"
+        },
+        "hpf_enabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to apply HPF sweep effect"
+        },
+        "hpf_hold_hz": {
+          "type": "number",
+          "description": "HPF frequency during held 'highs only' section"
+        },
+        "hpf_drop_hz": {
+          "type": "number",
+          "default": 30,
+          "description": "HPF frequency after drop (bass kick returns)"
+        },
+        "hpf_drop_s": {
+          "type": "number",
+          "default": 0.5,
+          "description": "Duration of HPF sweep down to kick"
+        },
+        "hpf_buffer_s": {
+          "type": "number",
+          "default": 0.5,
+          "description": "Silence buffer after HPF closes"
+        }
+      }
+    },
+    "master": {
+      "type": "object",
+      "description": "Mastering/limiting settings",
+      "properties": {
+        "limiter_threshold_db": {
+          "type": "number",
+          "default": -1.0,
+          "description": "Limiter threshold in dB"
+        }
+      }
+    }
+  }
+}

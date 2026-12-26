@@ -1,0 +1,82 @@
+{
+  "project": "_regression",
+  "mix_name": "live_gestures",
+  "version": "1",
+  "id_prefix": "live_gestures",
+  "tracks_dir": "tracks/used",
+  "_comment": "Synthetic. Opt-in live-set gestures: varispeed warp, low_out, low ladder, feather on a join without band_swap.",
+  "tracks": [
+    {
+      "file": "bm_126_dark.flac",
+      "slug": "bm_126_dark",
+      "warp": "varispeed",
+      "low_out": [
+        {
+          "at_bar": 3,
+          "bars": 4
+        }
+      ]
+    },
+    {
+      "file": "bm_130_bright.flac",
+      "slug": "bm_130_bright",
+      "warp": "varispeed"
+    },
+    {
+      "file": "bm_128_sparse.flac",
+      "slug": "bm_128_sparse",
+      "warp": "varispeed"
+    }
+  ],
+  "transitions": [
+    {
+      "mode": "beatmatch",
+      "xfade_bars": 10,
+      "a_trim_bar": 18,
+      "band_swap": {
+        "low_hz": 150,
+        "high_hz": 2000,
+        "low": {
+          "ladder": true,
+          "at_frac": 0.5,
+          "span_bars": 8,
+          "each_bars": 3
+        },
+        "mid": {
+          "at_frac": 0.5,
+          "span_bars": 8
+        },
+        "high": {
+          "at_frac": 0.4,
+          "span_bars": 8
+        }
+      },
+      "note": "low ladder"
+    },
+    {
+      "mode": "beatmatch",
+      "xfade_bars": 8,
+      "a_trim_bar": 16,
+      "fade": "feather",
+      "feather": {
+        "floor_db": -40,
+        "exp": 1.0
+      },
+      "note": "feather without band_swap"
+    }
+  ],
+  "beatmatch": {
+    "beats_per_bar": 4,
+    "xfade_bars": 8,
+    "tempo_anchors": [
+      {
+        "track": 1,
+        "bpm": 126
+      },
+      {
+        "track": 3,
+        "bpm": 130
+      }
+    ]
+  }
+}

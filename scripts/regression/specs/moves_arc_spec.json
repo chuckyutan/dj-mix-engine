@@ -1,0 +1,115 @@
+{
+  "project": "_regression",
+  "mix_name": "moves",
+  "version": "1",
+  "id_prefix": "moves",
+  "tracks_dir": "tracks/used",
+  "_comment": "Renders synthetic audio from scripts/regression/make_fixture_audio.py, NOT real music. Regenerate with that script if projects/_regression is missing. The hands-on gestures. Join 0 carries an exit move AND band_swap on the same transition — the combination that silently did nothing until exit moves were made to override band_swap, and which no fixture covered at the time. b_pitch_semitones is deliberately absent: it calls rubberband uncached and is nondeterministic, so it can never pass an exact-hash check.",
+  "tracks": [
+    {
+      "file": "bm_126_dark.flac",
+      "slug": "bm_126_dark"
+    },
+    {
+      "file": "drone_low.flac",
+      "slug": "drone_low"
+    },
+    {
+      "file": "bm_130_bright.flac",
+      "slug": "bm_130_bright"
+    },
+    {
+      "file": "bm_128_sparse.flac",
+      "slug": "bm_128_sparse"
+    },
+    {
+      "file": "drone_high.flac",
+      "slug": "drone_high"
+    }
+  ],
+  "transitions": [
+    {
+      "xfade_s": 14,
+      "band_swap": {
+        "low_hz": 110.0,
+        "high_hz": 600.0,
+        "low": {
+          "at_frac": 0.4,
+          "span_bars": 4
+        },
+        "mid": {
+          "at_frac": 0.55,
+          "span_bars": 6
+        },
+        "high": {
+          "at_frac": 0.3,
+          "span_bars": 8
+        }
+      },
+      "a_moves": {
+        "beat_repeat": {
+          "at_frac": 0.6,
+          "beats": 1,
+          "repeats": 6,
+          "shrink": true
+        },
+        "tape_stop": {
+          "beats": 6,
+          "curve": 2.5
+        }
+      },
+      "note": "stutter into a brake, WITH band_swap on the same join"
+    },
+    {
+      "xfade_s": 14,
+      "a_moves": {
+        "reverb_throw": {
+          "at_frac": 0.7,
+          "beats": 2,
+          "decay_s": 4,
+          "wet_db": -4
+        },
+        "silence_drop": {
+          "at_frac": 0.93,
+          "beats": 2
+        },
+        "backspin": {
+          "beats": 3,
+          "accel": 4
+        }
+      },
+      "note": "throw, gap, spin"
+    },
+    {
+      "xfade_s": 14,
+      "a_moves": {
+        "reverb_freeze": {
+          "at_frac": 0.6,
+          "hold_s": 5,
+          "wet_db": -4,
+          "kill_dry": true
+        },
+        "duck_by_b": {
+          "depth_db": -9
+        }
+      },
+      "b_moves": {
+        "beat_repeat": {
+          "at_frac": 0.1,
+          "beats": 0.5,
+          "repeats": 4
+        }
+      },
+      "note": "freeze + sidechain duck + a move on the INCOMING side"
+    },
+    {
+      "xfade_s": 12,
+      "a_loop": {
+        "bars": 4,
+        "times": 2,
+        "crossfade_ms": 20
+      },
+      "note": "a_loop LENGTHENS audio and grows the grid"
+    }
+  ]
+}

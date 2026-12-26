@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Echo Out Transition Recipe",
+  "type": "object",
+  "required": ["sr", "a_transition_start_s", "bpm"],
+  "properties": {
+    "sr": {
+      "type": "integer",
+      "enum": [44100, 48000]
+    },
+    "output_bits": {
+      "type": "integer",
+      "enum": [16, 24],
+      "default": 24
+    },
+    "a_transition_start_s": {
+      "type": "number",
+      "description": "Position in A source (seconds) where the echo throw region begins"
+    },
+    "bpm": {
+      "type": "number",
+      "description": "BPM used to compute beat and bar durations"
+    },
+    "b_start_src_s": {
+      "type": "number",
+      "default": 0.0,
+      "description": "Position in B source (seconds) to start from"
+    },
+    "delay_division": {
+      "type": "string",
+      "enum": ["1/4", "1/4D", "3/16", "1/8", "1/8D", "1/2"],
+      "default": "3/16",
+      "description": "Delay time expressed as a beat fraction"
+    },
+    "feedback": {
+      "type": "number",
+      "default": 0.55,
+      "minimum": 0.0,
+      "maximum": 0.98,
+      "description": "Feedback coefficient (0..1)"
+    },
+    "wet_db": {
+      "type": "number",
+      "default": -3.0,
+      "description": "Wet delay level relative to dry (dB)"
+    },
+    "capture_beats": {
+      "type": "integer",
+      "default": 2,
+      "description": "How many beats are captured and fed into the delay throw"
+    },
+    "tail_bars": {
+      "type": "integer",
+      "default": 4,
+      "description": "Number of bars the delay tail rings before B enters"
+    },
+    "high_cut_hz": {
+      "type": "number",
+      "default": 6000.0,
+      "description": "Low-pass applied per feedback iteration (tape darkening)"
+    },
+    "low_cut_hz": {
+      "type": "number",
+      "default": 120.0,
+      "description": "High-pass applied per feedback iteration (removes mud)"
+    },
+    "b_xfade_bars": {
+      "type": "number",
+      "default": 2.0,
+      "description": "Number of bars B fades in over during the delay tail"
+    },
+    "headroom_db": {
+      "type": "number",
+      "default": -1.0,
+      "description": "Output headroom in dB"
+    }
+  }
+}

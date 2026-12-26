@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DJ Mix Recipe Configuration",
+  "type": "object",
+  "required": ["metadata", "tracks", "recipe"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["id", "version", "created_ts", "template"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]{6,40}$",
+          "description": "Unique identifier for this mix task (e.g., 'track_a_to_track_b')"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^v\\d+[a-z]?$",
+          "description": "Version string (e.g., 'v14', 'v15a')"
+        },
+        "template": {
+          "type": "string",
+          "enum": [
+            "tension_build_with_texturize",
+            "simple_crossfade",
+            "bass_swap_crossfade",
+            "overlay_blend",
+            "phrase_transition"
+          ],
+          "description": "Which template processor to use"
+        },
+        "created_ts": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp"
+        },
+        "parent_version": {
+          "type": ["string", "null"],
+          "description": "Reference to parent version (for delta chains)"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Human-readable description of changes or rationale"
+        }
+      }
+    },
+    "tracks": {
+      "type": "object",
+      "required": ["a", "b"],
+      "properties": {
+        "a": {
+          "type": "object",
+          "required": ["path"],
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Absolute path to track A audio file"
+            },
+            "role": {
+              "type": "string",
+              "enum": ["intro", "tension", "climax", "outro"],
+              "description": "Musical role of this track"
+            },
+            "trim": {
+              "type": "object",
+              "properties": {
+                "start_src_s": {
+                  "type": "number",
+                  "description": "Start time in source file (seconds)"
+                },
+                "end_src_s": {
+                  "type": "number",
+                  "description": "End time in source file (seconds)"
+                }
+              }
+            }
+          }
+        },
+        "b": {
+          "type": "object",
+          "required": ["path"],
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Absolute path to track B audio file"
+            },
+            "start_src_s": {
+              "type": "number",
+              "description": "Start point in source file (seconds)"
+            },
+            "end_src_s": {
+              "type": "number",
+              "description": "End point in source file (seconds)"
+            }
+          }
+        }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "required": ["sr"],
+      "properties": {
+        "sr": {
+          "type": "integer",
+          "enum": [44100, 48000],
+          "description": "Sample rate"
+        },
+        "output_bits": {
+          "type": "integer",
+          "enum": [16, 24],
+          "default": 24,
+          "description": "Bit depth for output FLAC"
+        }
+      },
+      "additionalProperties": true,
+      "description": "Template-specific recipe parameters (defined in template schema)"
+    }
+  }
+}

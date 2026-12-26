@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Your music and everything made from it
+/projects/
+/data/
+/renders/
+*.wav
+*.flac
+*.mp3
+*.aiff
+*.m4a
+*.npy
+*.npz
+
+# Valid only on the machine that captured them
+scripts/regression/baselines/

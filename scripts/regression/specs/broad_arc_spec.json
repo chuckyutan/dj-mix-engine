@@ -1,0 +1,112 @@
+{
+  "project": "_regression",
+  "mix_name": "broad",
+  "version": "1",
+  "id_prefix": "broad",
+  "tracks_dir": "tracks/used",
+  "_comment": "Renders synthetic audio from scripts/regression/make_fixture_audio.py, NOT real music. Regenerate with that script if projects/_regression is missing. The wide one: both modes and as many per-join knobs as fit, so a refactor that only touches one branch still gets caught. Replaces a fixture that rendered 25 real tracks and died when that project was deleted.",
+  "tracks": [
+    {
+      "file": "drone_low.flac",
+      "slug": "drone_low"
+    },
+    {
+      "file": "bm_126_dark.flac",
+      "slug": "bm_126_dark"
+    },
+    {
+      "file": "bm_130_bright.flac",
+      "slug": "bm_130_bright"
+    },
+    {
+      "file": "bm_83_half.flac",
+      "slug": "bm_83_half"
+    },
+    {
+      "file": "bm_128_sparse.flac",
+      "slug": "bm_128_sparse"
+    },
+    {
+      "file": "drone_high.flac",
+      "slug": "drone_high"
+    }
+  ],
+  "transitions": [
+    {
+      "xfade_s": 18,
+      "note": "blend into the first beatmatched track"
+    },
+    {
+      "mode": "beatmatch",
+      "xfade_bars": 8,
+      "a_trim_bar": 20,
+      "b_entry_bar": 2,
+      "a_echo": {
+        "beats": 2,
+        "feedback": 0.4,
+        "wet_db": -6,
+        "high_cut": 6000,
+        "low_cut": 150
+      },
+      "note": "beatmatch + trim + entry + dub tail"
+    },
+    {
+      "mode": "beatmatch",
+      "xfade_bars": 8,
+      "b_entry_gain_db": -6,
+      "band_swap": {
+        "low_hz": 120.0,
+        "high_hz": 700.0,
+        "low": {
+          "at_frac": 0.35,
+          "span_bars": 3,
+          "steps": 3
+        },
+        "mid": {
+          "at_frac": 0.6,
+          "span_bars": 5
+        },
+        "high": {
+          "at_frac": 0.25,
+          "span_bars": 6
+        }
+      },
+      "note": "3-band handoff with stepped low + B entering from a floor"
+    },
+    {
+      "mode": "beatmatch",
+      "xfade_bars": 6,
+      "b_pretease_bars": 2,
+      "b_pretease_hpf_hz": 800,
+      "b_pretease_gain_db": -18,
+      "a_fade": false,
+      "a_fade_tail_s": 3.0,
+      "note": "pretease + A not fading except a tail"
+    },
+    {
+      "xfade_s": 16,
+      "b_fade": false,
+      "b_flat_gain_db": -6,
+      "b_flat_gain_release_s": 4.0,
+      "note": "blend out with B held flat under A"
+    }
+  ],
+  "beatmatch": {
+    "beats_per_bar": 4,
+    "xfade_bars": 8,
+    "tempo_anchors": [
+      {
+        "track": 2,
+        "bpm": 126
+      },
+      {
+        "track": 4,
+        "bpm": 83
+      },
+      {
+        "track": 5,
+        "bpm": 128
+      }
+    ]
+  }
+}

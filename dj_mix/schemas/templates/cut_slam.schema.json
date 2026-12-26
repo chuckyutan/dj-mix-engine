@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Cut Slam Recipe",
+  "type": "object",
+  "required": ["sr", "a_cut_src_s", "bpm"],
+  "properties": {
+    "sr": {
+      "type": "integer",
+      "enum": [44100, 48000]
+    },
+    "output_bits": {
+      "type": "integer",
+      "enum": [16, 24],
+      "default": 24
+    },
+    "a_cut_src_s": {
+      "type": "number",
+      "description": "Position in A source (seconds) where the hard cut happens"
+    },
+    "b_start_src_s": {
+      "type": "number",
+      "default": 0.0,
+      "description": "Position in B source (seconds) to start from"
+    },
+    "gap_beats": {
+      "type": "integer",
+      "enum": [0, 1, 2],
+      "default": 0,
+      "description": "Number of silent beats between A and B"
+    },
+    "bpm": {
+      "type": "number",
+      "description": "BPM used to compute beat duration for optional gap"
+    },
+    "fade_ms": {
+      "type": "integer",
+      "default": 8,
+      "description": "Click-suppression ramp length in milliseconds applied at cut edges"
+    },
+    "headroom_db": {
+      "type": "number",
+      "default": -1.0,
+      "description": "Output headroom in dB (scalar gain ceiling)"
+    }
+  }
+}

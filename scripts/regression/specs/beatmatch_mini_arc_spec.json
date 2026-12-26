@@ -1,0 +1,54 @@
+{
+  "project": "_regression",
+  "mix_name": "beatmatch_mini",
+  "version": "1",
+  "id_prefix": "beatmatch_mini",
+  "tracks_dir": "tracks/used",
+  "_comment": "Renders synthetic audio from scripts/regression/make_fixture_audio.py, NOT real music. Regenerate with that script if projects/_regression is missing. Short beatmatch chain: the rubberband warp path, fast.",
+  "tracks": [
+    {
+      "file": "bm_126_dark.flac",
+      "slug": "bm_126_dark"
+    },
+    {
+      "file": "bm_130_bright.flac",
+      "slug": "bm_130_bright"
+    },
+    {
+      "file": "bm_128_sparse.flac",
+      "slug": "bm_128_sparse"
+    }
+  ],
+  "transitions": [
+    {
+      "mode": "beatmatch",
+      "xfade_bars": 8,
+      "a_trim_bar": 16,
+      "note": "plain beatmatch"
+    },
+    {
+      "mode": "beatmatch",
+      "xfade_bars": 8,
+      "a_trim_bar": 16,
+      "b_hpf_open": [
+        400,
+        20
+      ],
+      "note": "warped join with a filter sweep"
+    }
+  ],
+  "beatmatch": {
+    "beats_per_bar": 4,
+    "xfade_bars": 8,
+    "tempo_anchors": [
+      {
+        "track": 1,
+        "bpm": 126
+      },
+      {
+        "track": 3,
+        "bpm": 130
+      }
+    ]
+  }
+}

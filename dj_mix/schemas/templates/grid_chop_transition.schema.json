@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Beat-Grid Chop Transition Recipe",
+  "description": "Tapered snippets of B's filtered intro placed on a fixed BPM grid with phase-by-phase density escalation, over an A->B filter/gain handoff. Events come from chop_phases (generated) and/or chop_events (explicit [[place_s, src_s, dur_s, gain], ...]).",
+  "type": "object",
+  "required": ["sr", "a_transition_start_s"],
+  "properties": {
+    "sr": {"type": "integer", "enum": [44100, 48000]},
+    "output_bits": {"type": "integer", "enum": [16, 24]},
+    "a_transition_start_s": {"type": "number", "minimum": 0},
+    "b_start_src_s": {"type": "number", "minimum": 0},
+    "xfade_s": {"type": "number", "exclusiveMinimum": 0},
+    "a_gain_db": {"type": "number"},
+    "b_gain_db": {"type": "number"},
+    "grid_bpm": {"type": "number", "description": "Grid tempo for chop placement (e.g. 66 = halftime of 132)."},
+    "grid_beat_s": {"type": "number", "description": "Informational; the processor derives beat length from grid_bpm."},
+    "grid_bar_s": {"type": "number", "description": "Informational."},
+    "chop_src_offsets_s": {
+      "type": "array",
+      "items": {"type": "number"},
+      "description": "Snippet start points in B source seconds, cycled per event index."
+    },
+    "chop_phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start_s", "end_s", "every_beats", "snippet_beats"],
+        "properties": {
+          "start_s": {"type": "number", "description": "Phase start, seconds into the overlap."},
+          "end_s": {"type": "number"},
+          "every_beats": {"type": "number", "description": "Grid spacing between events in beats."},
+          "snippet_beats": {"type": "number", "description": "Snippet duration in beats."},
+          "gain_start": {"type": "number"},
+          "gain_step": {"type": "number", "description": "Per-event gain increment (negative = decay)."},
+          "gain_step_cap": {"type": "integer", "description": "Cap on the step index, i.e. gain_start + gain_step * min(i, cap)."},
+          "gain_min": {"type": "number"},
+          "gain_max": {"type": "number"},
+          "src_index_offset": {"type": "integer", "description": "Starting index into chop_src_offsets_s."}
+        }
+      }
+    },
+    "chop_events": {"type": "array", "description": "Explicit events [[place_s, src_s, dur_s, gain], ...] merged with generated ones."},
+    "chop_taper_s": {"type": "number", "description": "Click-prevention taper per snippet (default 0.012)."},
+    "chop_gain_curve": {"type": "array"},
+    "a_lpf_curve_hz": {"type": "array"},
+    "a_hpf_curve_hz": {"type": "array"},
+    "b_hpf_curve_hz": {"type": "array"},
+    "a_gain_curve": {"type": "array"},
+    "b_gain_curve": {"type": "array"},
+    "output_peak_ceiling_db": {"type": "number", "description": "Preferred output stage: fixed scalar gain to ceiling, no dynamics."},
+    "limiter_db": {"type": "number", "description": "Legacy reproduction only. Do not use in new recipes."},
+    "limiter_release_ms": {"type": "number"},
+    "post_gain_db": {"type": "number"},
+    "output_path": {"type": "string"},
+    "check_excerpt": {"type": "string"},
+    "approach": {"type": "string"}
+  }
+}

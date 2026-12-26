@@ -1,0 +1,109 @@
+{
+  "_comment": [
+    "Fixtures for scripts/render_regression.py.",
+    "",
+    "They render SYNTHETIC audio owned by the suite, generated from fixed seeds by",
+    "scripts/regression/make_fixture_audio.py into projects/_regression/. Run",
+    "`render_regression.py setup` first on a fresh machine, or after that directory",
+    "has been cleaned up — it is disposable by design.",
+    "",
+    "This replaced fixtures that rendered real project tracks. That coupled",
+    "the suite's lifetime to a mix's lifetime, and all four broke at once the day a",
+    "finished project was deleted. A regression suite may only depend on what it owns.",
+    "",
+    "cache=warm -> the warp cache freezes rubberband's output, so the render is",
+    "              bit-exact reproducible. These are the exact-hash gates."
+  ],
+  "fixtures": [
+    {
+      "name": "broad",
+      "description": "The wide one: both modes and as many per-join knobs as fit in six tracks — a_echo, a_trim_bar, b_entry_bar, b_entry_gain_db, band_swap with stepped low, b_pretease_*, a_fade/a_fade_tail_s, b_fade/b_flat_gain_db. ~10s.",
+      "fast": true,
+      "stages": [
+        {
+          "name": "assemble",
+          "module": "dj_mix.mix.assemble_beatmatch",
+          "args": [
+            "--spec",
+            "scripts/regression/specs/broad_arc_spec.json"
+          ],
+          "output": "raw.flac",
+          "dump_offsets": "offsets.json",
+          "cache": "warm"
+        }
+      ]
+    },
+    {
+      "name": "beatmatch_mini",
+      "description": "Short beatmatch chain: covers the rubberband warp path and the warp cache. ~4s.",
+      "fast": true,
+      "stages": [
+        {
+          "name": "assemble",
+          "module": "dj_mix.mix.assemble_beatmatch",
+          "args": [
+            "--spec",
+            "scripts/regression/specs/beatmatch_mini_arc_spec.json"
+          ],
+          "output": "raw.flac",
+          "dump_offsets": "offsets.json",
+          "cache": "warm"
+        }
+      ]
+    },
+    {
+      "name": "knob_coverage",
+      "description": "All-blend, so rubberband never runs. Covers a_lpf_close / a_lpf / b_hpf_open / b_hpf, band_swap per-band steps (staircase_ramp), and the b_pretease overlap-overflow warning. ~5s.",
+      "fast": true,
+      "stages": [
+        {
+          "name": "assemble",
+          "module": "dj_mix.mix.assemble_beatmatch",
+          "args": [
+            "--spec",
+            "scripts/regression/specs/knob_coverage_arc_spec.json"
+          ],
+          "output": "raw.flac",
+          "dump_offsets": "offsets.json",
+          "cache": "warm"
+        }
+      ]
+    },
+    {
+      "name": "moves",
+      "description": "The hands-on moves. Join 0 carries an exit move AND band_swap on the same transition — the combination that silently did nothing until exit moves were made to override band_swap, and which no fixture covered at the time. ~5s.",
+      "fast": true,
+      "stages": [
+        {
+          "name": "assemble",
+          "module": "dj_mix.mix.assemble_beatmatch",
+          "args": [
+            "--spec",
+            "scripts/regression/specs/moves_arc_spec.json"
+          ],
+          "output": "raw.flac",
+          "dump_offsets": "offsets.json",
+          "cache": "warm"
+        }
+      ]
+    },
+    {
+      "name": "live_gestures",
+      "description": "Opt-in live-set gestures (perform.py): varispeed warp, low_out, low ladder, feather without band_swap. No rubberband, so it survives a cache rebuild. ~5s.",
+      "fast": true,
+      "stages": [
+        {
+          "name": "assemble",
+          "module": "dj_mix.mix.assemble_beatmatch",
+          "args": [
+            "--spec",
+            "scripts/regression/specs/live_gestures_arc_spec.json"
+          ],
+          "output": "raw.flac",
+          "dump_offsets": "offsets.json",
+          "cache": "warm"
+        }
+      ]
+    }
+  ]
+}
